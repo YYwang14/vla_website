@@ -18,7 +18,7 @@
     byId("hero-root").innerHTML = `
       <div class="hero">
         <h1 class="hero-title">${escapeHtml(content.hero.titleLine1)}<br>${escapeHtml(content.hero.titleLine2)}</h1>
-        <p class="hero-lab">${escapeHtml(content.hero.lab)}</p>
+        <p class="hero-lab"><a rel="author" href="https://yywang14.github.io/">${escapeHtml(content.hero.author)}</a> · ${escapeHtml(content.hero.lab)}</p>
         <p class="hero-subtitle">${escapeHtml(content.hero.subtitle)}</p>
       </div>
     `;

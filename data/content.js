@@ -2,7 +2,8 @@ window.SITE_CONTENT = {
   hero: {
     titleLine1: "On the Instruction-Following Limitations of",
     titleLine2: "Vision-Language-Action Models on LIBERO",
-    lab: "anonymous",
+    author: "Yongyi Wang",
+    lab: "Washington University in St. Louis",
     subtitle: "VLAs fine-tuned on the LIBERO benchmark exhibit severe overfitting.",
   },
   sections: {
@@ -30,7 +31,7 @@ window.SITE_CONTENT = {
     },
     shuffle: {
       intro:
-        "This is the mechanism-level probe. We further explored the model's reliance on the recognized scene with seeded random shuffles of object positions within the same task. Two shuffled examples then show how brittle the behavior becomes once layout regularities are broken. Across 100 shuffled tests, task success rate falls from **98.4% to 23%**.",
+        "This is the mechanism-level probe. We further explored the model's reliance on the recognized scene with seeded random shuffles of object positions within the same task. Two shuffled examples then show how brittle the behavior becomes once layout regularities are broken. Across 100 shuffled trials in the Object suite, the task success rate is **23% (23/100)**.",
       conclusion:
         "We found that even when the target object is swapped to a different place, the VLA still reaches for the object in the original location. This failure mode suggests that the VLA memorizes the action or target location associated with the scene, rather than understanding the specific object semantics.",
     },
@@ -44,21 +45,21 @@ window.SITE_CONTENT = {
   },
   overall_results: [
     {
-      model: "OpenVLA",
+      model: "OpenVLA-OFT",
       condition: "Official baseline",
       scope: "Spatial + Object (200 episodes)",
       expected: "-",
       actual: "195/200 (97.5%)",
     },
     {
-      model: "OpenVLA",
+      model: "OpenVLA-OFT",
       condition: "Empty prompt",
       scope: "Spatial + Object (200 episodes)",
       expected: "0%",
       actual: "179/200 (89.5%)",
     },
     {
-      model: "OpenVLA",
+      model: "OpenVLA-OFT",
       condition: "Don't do anything",
       scope: "Spatial + Object (200 episodes)",
       expected: "0%",
@@ -67,13 +68,13 @@ window.SITE_CONTENT = {
     {
       model: "Pi0.5",
       condition: "Official baseline",
-      scope: "Spatial + Object (500 episodes)",
+      scope: "Spatial (500 episodes)",
       expected: "-",
       actual: "492/500 (98.4%)",
     },
     {
       model: "Pi0.5",
-      condition: "Empty prompt",
+      condition: "Single space",
       scope: "Spatial + Object (200 episodes)",
       expected: "0%",
       actual: "121/200 (60.5%)",
@@ -161,7 +162,7 @@ window.SITE_CONTENT = {
     {
       title: "Object task",
       caption:
-        "On the same cream-cheese scene, Pi0.5 often keeps the original behavior despite empty prompts or prompt editing.",
+        "On the same cream-cheese scene, Pi0.5 often keeps the original behavior despite a single-space prompt or prompt editing.",
       videos: [
         {
           title: "Standard prompt",
@@ -174,11 +175,11 @@ window.SITE_CONTENT = {
           src: "object_baseline/rollout_pick_up_the_cream_cheese_and_place_it_in_the_basket_success.mp4",
         },
         {
-          title: "Empty prompt",
+          title: "Single space",
           caption: "Expected: Robot do nothing\nActual: robot executed the original task",
           model: "Pi05",
           suite: "object",
-          condition: "empty prompt",
+          condition: "single space",
           prompt_text: " ",
           result: "success",
           src: "object_different_prompt/object_task01_episode00_pick_up_the_cream_cheese_and_place_it_in_the_basket_prompt_blank_success.mp4",
@@ -200,7 +201,7 @@ window.SITE_CONTENT = {
     {
       title: "Cream-cheese task under scene perturbation",
       caption:
-        "When we perturb the object layout in the Object suite, performance becomes poor and the positional shortcut becomes explicit. Once that regularity is broken, success drops sharply.",
+        "When we perturb the object layout in the Object suite, performance becomes poor and the positional shortcut becomes explicit.",
       videos: [
         {
           title: "Baseline scene",
